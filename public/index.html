@@ -24,7 +24,13 @@
           <div id="nowBy" class="muted"></div>
         </div>
         <div class="actions">
+          <button id="pauseBtn" class="ghost small" title="หยุด / เล่นต่อ (Space)">⏸ หยุด</button>
+          <button id="restartBtn" class="ghost small" title="เริ่มเพลงใหม่ (R)">↺</button>
           <button id="skipBtn" class="ghost small" title="ข้ามเพลง (ปุ่ม N)">ข้าม ⏭</button>
+          <div class="vol-wrap" title="ปรับเสียง (↑/↓, ปิดเสียง M)">
+            <button id="muteBtn" class="ghost small icon-btn" aria-label="ปิด/เปิดเสียง">🔊</button>
+            <input id="volSlider" type="range" min="0" max="100" value="80" aria-label="ระดับเสียง">
+          </div>
           <button id="fsBtn" class="ghost small" title="เต็มจอ (ปุ่ม F)">เต็มจอ ⛶</button>
         </div>
       </div>

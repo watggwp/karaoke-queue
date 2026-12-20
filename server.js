@@ -137,13 +137,30 @@ function newCode() {
 }
 
 function makeRoom(code) {
-  const room = { code, current: null, queue: [], clients: new Set(), touched: Date.now() };
+  const room = {
+    code,
+    current: null,
+    queue: [],
+    paused: false,
+    volume: 80,
+    muted: false,
+    clients: new Set(),
+    touched: Date.now(),
+  };
   rooms.set(code, room);
   return room;
 }
 
 function snapshot(room) {
-  return { t: 'state', room: room.code, current: room.current, queue: room.queue };
+  return {
+    t: 'state',
+    room: room.code,
+    current: room.current,
+    queue: room.queue,
+    paused: room.paused,
+    volume: room.volume,
+    muted: room.muted,
+  };
 }
 
 function broadcast(room) {
@@ -151,8 +168,14 @@ function broadcast(room) {
   for (const c of room.clients) if (c.readyState === 1) c.send(msg);
 }
 
+function broadcastCmd(room, cmd, extra = {}) {
+  const msg = JSON.stringify({ t: 'cmd', cmd, ...extra });
+  for (const c of room.clients) if (c.readyState === 1) c.send(msg);
+}
+
 function advance(room) {
   room.current = room.queue.shift() || null;
+  room.paused = false;
   broadcast(room);
 }
 
@@ -163,7 +186,7 @@ function send(ws, obj) {
 function allow(ws) {
   const now = Date.now();
   if (now - ws.bucket.at > 10000) ws.bucket = { n: 0, at: now };
-  return ++ws.bucket.n <= 40;
+  return ++ws.bucket.n <= 80;
 }
 
 function join(ws, m) {
@@ -227,8 +250,10 @@ wss.on('connection', (ws) => {
           thumb: `https://i.ytimg.com/vi/${v.videoId}/mqdefault.jpg`,
           by: String(m.name || '').trim().slice(0, 20),
         };
-        if (!room.current) room.current = item;
-        else room.queue.push(item);
+        if (!room.current) {
+          room.current = item;
+          room.paused = false;
+        } else room.queue.push(item);
         broadcast(room);
         break;
       }
@@ -238,6 +263,12 @@ wss.on('connection', (ws) => {
         if (room.queue.length !== before) broadcast(room);
         break;
       }
+      case 'clear':
+        if (room.queue.length) {
+          room.queue = [];
+          broadcast(room);
+        }
+        break;
       case 'playnext': {
         const i = room.queue.findIndex((s) => s.id === m.id);
         if (i > 0) {
@@ -250,6 +281,53 @@ wss.on('connection', (ws) => {
       case 'skip':
         if (room.current) advance(room);
         break;
+      case 'pause':
+        if (room.current && !room.paused) {
+          room.paused = true;
+          broadcast(room);
+        }
+        break;
+      case 'play':
+        if (room.current && room.paused) {
+          room.paused = false;
+          broadcast(room);
+        }
+        break;
+      case 'togglePause':
+        if (room.current) {
+          room.paused = !room.paused;
+          broadcast(room);
+        }
+        break;
+      case 'volume': {
+        const v = Number(m.value);
+        if (!Number.isFinite(v)) break;
+        const clamped = Math.max(0, Math.min(100, Math.round(v)));
+        if (clamped !== room.volume || (clamped > 0 && room.muted)) {
+          room.volume = clamped;
+          if (clamped > 0 && room.muted) room.muted = false;
+          broadcast(room);
+        }
+        break;
+      }
+      case 'mute':
+        room.muted = typeof m.value === 'boolean' ? m.value : !room.muted;
+        broadcast(room);
+        break;
+      case 'restart':
+        if (room.current) {
+          room.paused = false;
+          broadcast(room);
+          broadcastCmd(room, 'restart');
+        }
+        break;
+      case 'seekBy': {
+        if (!room.current) break;
+        const delta = Number(m.delta);
+        if (!Number.isFinite(delta) || Math.abs(delta) > 300) break;
+        broadcastCmd(room, 'seekBy', { delta: Math.round(delta) });
+        break;
+      }
       case 'ended':
         // เล่นจบ/เล่นไม่ได้ — เลื่อนคิวเฉพาะถ้าเป็นเพลงที่กำลังเล่นอยู่จริง กันข้ามซ้ำซ้อน
         if (room.current && room.current.id === m.id) advance(room);

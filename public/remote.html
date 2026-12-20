@@ -40,8 +40,31 @@
 
     <section id="paneQueue" class="pane" hidden>
       <div id="nowCard"></div>
+      <div class="ctrl-card">
+        <div class="vol-row">
+          <button id="rMuteBtn" type="button" class="ghost small icon-btn" aria-label="ปิด/เปิดเสียง">🔊</button>
+          <input id="rVolSlider" type="range" min="0" max="100" value="80" aria-label="ระดับเสียง">
+          <span id="rVolVal" class="vol-val">80%</span>
+        </div>
+      </div>
+      <div class="q-head">
+        <span class="label">คิวถัดไป</span>
+        <button id="clearBtn" type="button" class="danger small" hidden>ล้างคิว</button>
+      </div>
       <ol id="queue" class="queue"></ol>
     </section>
+
+    <div id="miniBar" class="mini-bar" hidden>
+      <div id="miniInfo" class="mini-info" role="button" tabindex="0" aria-label="เปิดหน้าควบคุมเพลง">
+        <div class="label" id="miniLabel">กำลังเล่น</div>
+        <div class="mini-title" id="miniTitle"></div>
+      </div>
+      <div class="mini-btns">
+        <button id="miniMuteBtn" type="button" class="ghost small icon-btn" aria-label="ปิด/เปิดเสียง">🔊</button>
+        <button id="miniPauseBtn" type="button" class="small icon-btn" aria-label="หยุดหรือเล่นต่อ">⏸</button>
+        <button id="miniSkipBtn" type="button" class="ghost small icon-btn" aria-label="ข้ามเพลง">⏭</button>
+      </div>
+    </div>
   </main>
 
   <script src="/common.js"></script>
