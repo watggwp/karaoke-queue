@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>คาราโอเกะ - รีโมต</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="remote">
+  <header class="r-head">
+    <div class="brand">🎤 คาราโอเกะ</div>
+    <div class="room"><span id="dot" class="dot"></span> ห้อง <b id="roomCode">----</b></div>
+  </header>
+
+  <section id="joinForm" class="join-form" hidden>
+    <h2>เข้าห้อง</h2>
+    <p class="muted">ใส่รหัส 4 ตัวที่แสดงบนจอ TV หรือสแกน QR บนจอ</p>
+    <p id="joinMsg" class="join-msg" hidden></p>
+    <form id="joinF">
+      <input id="codeInput" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="K7QM" aria-label="รหัสห้อง">
+      <button type="submit">เข้าห้อง</button>
+    </form>
+  </section>
+
+  <main id="app" hidden>
+    <nav class="tabs">
+      <button id="tabSearch" class="tab active" type="button">🔍 ค้นหาเพลง</button>
+      <button id="tabQueue" class="tab" type="button">📋 คิว <span id="qbadge"></span></button>
+    </nav>
+
+    <section id="paneSearch" class="pane">
+      <form id="searchF" class="search">
+        <input id="q" type="search" placeholder="ชื่อเพลง หรือชื่อศิลปิน" enterkeyhint="search" autocomplete="off">
+        <button type="submit">ค้นหา</button>
+      </form>
+      <input id="name" placeholder="ชื่อคนร้อง (ไม่บังคับ)" maxlength="20" autocomplete="off">
+      <div id="searchStatus" class="status-line">พิมพ์ชื่อเพลงแล้วกดค้นหา ระบบจะเติมคำว่า karaoke ให้เอง</div>
+      <ul id="results" class="results"></ul>
+    </section>
+
+    <section id="paneQueue" class="pane" hidden>
+      <div id="nowCard"></div>
+      <ol id="queue" class="queue"></ol>
+    </section>
+  </main>
+
+  <script src="/common.js"></script>
+  <script src="/remote.js"></script>
+</body>
+</html>

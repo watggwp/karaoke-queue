@@ -1,0 +1,17 @@
+{
+  "name": "karaoke-queue",
+  "version": "1.0.0",
+  "description": "คาราโอเกะ YouTube พร้อมคิวเพลงที่สั่งจากมือถือผ่าน QR",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "qrcode": "^1.5.3",
+    "ws": "^8.17.0"
+  }
+}

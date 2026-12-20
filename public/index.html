@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>คาราโอเกะ - จอ TV</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="tv">
+  <main class="tv-layout">
+    <section class="stage">
+      <div class="player-wrap">
+        <div id="player"></div>
+        <div id="overlay" class="overlay">
+          <h1>🎤 คาราโอเกะ</h1>
+          <p id="overlayMsg">กดปุ่มเริ่มหนึ่งครั้ง เพื่อให้เบราว์เซอร์อนุญาตให้เล่นเสียงอัตโนมัติ หลังจากนั้นเพลงจะต่อกันเอง</p>
+          <button id="startBtn">▶ เริ่มเลย</button>
+        </div>
+      </div>
+      <div class="nowbar">
+        <div>
+          <div class="label">กำลังเล่น</div>
+          <div id="nowTitle" class="now-title">ยังไม่มีเพลง</div>
+          <div id="nowBy" class="muted"></div>
+        </div>
+        <div class="actions">
+          <button id="skipBtn" class="ghost small" title="ข้ามเพลง (ปุ่ม N)">ข้าม ⏭</button>
+          <button id="fsBtn" class="ghost small" title="เต็มจอ (ปุ่ม F)">เต็มจอ ⛶</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="join-card">
+        <img id="qr" alt="QR code สำหรับเข้าห้อง" width="170" height="170">
+        <div>
+          <div class="label">สแกนเพื่อขอเพลง · รหัสห้อง</div>
+          <div id="code" class="code">----</div>
+          <div id="joinUrl" class="muted small-text"></div>
+          <div class="muted small-text"><span id="dot" class="dot"></span> <span id="conn">กำลังเชื่อมต่อ…</span></div>
+        </div>
+      </div>
+      <h2>คิวถัดไป <span id="qcount" class="muted"></span></h2>
+      <ol id="queue" class="queue"></ol>
+    </aside>
+  </main>
+
+  <script src="/common.js"></script>
+  <script src="/tv.js"></script>
+  <script src="https://www.youtube.com/iframe_api" async></script>
+</body>
+</html>

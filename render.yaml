@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: karaoke-queue
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      # ใส่ค่าจริงในหน้า Dashboard ของ Render (ไม่ต้องใส่ key ลงไฟล์นี้)
+      - key: YOUTUBE_API_KEY
+        sync: false
